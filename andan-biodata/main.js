@@ -147,7 +147,7 @@ function buildPdfLayout() {
   const L = currentLang();                       // PDF follows the selected language
   const pick = o => (L === "kn" && o.kn) ? o.kn : o.en;
   const navy = "#1B2A4A", orange = "#D9772B", gold = "#B8925A", line = "#ECE5D8";
-  const serif = L === "kn" ? "'Noto Serif Kannada', serif" : "'Cormorant Garamond', Georgia, serif";
+const serif = L === "kn" ? "'Noto Serif Kannada', serif" : "Verdana, Geneva, Tahoma, sans-serif";
   const sans = L === "kn" ? "'Noto Sans Kannada', 'Mulish', sans-serif" : "'Mulish', Arial, sans-serif";
 
   const sections = [...document.querySelectorAll("table[data-pdf]")].map(t => ({
