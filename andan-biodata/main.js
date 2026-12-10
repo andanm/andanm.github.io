@@ -231,15 +231,30 @@ async function downloadPdf(btn) {
   try {
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     const el = buildPdfLayout();
-    window.scrollTo(0, 0);
-    await window.html2pdf().set({
+        const worker = window.html2pdf().set({
       margin: 0,
       filename: PDF_FILE_NAME,
       image: { type: "jpeg", quality: 0.95 },
       html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", x: 0, y: 0, scrollX: 0, scrollY: 0, width: 794, windowWidth: 794 },
       jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-      pagebreak: { mode: [] }   // each page is built at exact A4 height
-    }).from(el).save();
+      pagebreak: { mode: [] }
+    }).from(el);
+    const ua = navigator.userAgent || "";
+    const inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\/|Snapchat|; wv\)|GSA\//i.test(ua);
+    const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (inApp || iOS) {
+      // Phones and in-app browsers often block downloads: share the PDF or open it instead
+      const blob = await worker.outputPdf("blob");
+      const file = new File([blob], PDF_FILE_NAME, { type: "application/pdf" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: PDF_FILE_NAME }); return; }
+        catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      toast((currentLang() === "kn" ? "PDF ತೆರೆಯುತ್ತಿದೆ – ಉಳಿಸಲು Share ಒತ್ತಿ." : "Opening PDF – tap Share to save it."), 5000);
+      window.location.href = URL.createObjectURL(blob);
+      return;
+    }
+    await worker.save();
     toast((currentLang() === "kn" ? "PDF ಡೌನ್‌ಲೋಡ್ ಆಯಿತು." : "PDF downloaded."));
   } catch (err) {
     console.error(err);
