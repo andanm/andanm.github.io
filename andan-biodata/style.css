@@ -467,3 +467,8 @@ html.lang-kn .mini-btn .kn { display: inline; }
   .nav-links a { padding: .35rem .3rem; font-size: .8rem; }
   .invocation, .inv-en { font-size: .74rem; }
 }
+/* Hide the one-line summary under the name (details are in the sections below) */
+.hero-meta { display: none; }
+/* Blessing line: two lines on phones, one line on laptops */
+.m-br { display: none; }
+@media (max-width: 600px) { .m-br { display: inline; } }
