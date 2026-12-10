@@ -457,3 +457,13 @@ html.lang-kn .main-title .kn { font-family: var(--kn-sans); }
 .mini-call { background: var(--navy); }
 .mini-wa { background: #1F9D55; }
 html.lang-kn .mini-btn .kn { display: inline; }
+/* Phone header: name + language on top, all 5 sections below */
+@media (max-width: 600px) {
+  :root { --nav-h: 92px; }
+  .nav-inner { flex-wrap: wrap; height: auto; padding: .45rem 0 .25rem; row-gap: .15rem; overflow: visible; justify-content: space-between; }
+  .nav-brand { display: block; order: 1; font-size: 1.3rem; }
+  .lang-switch { order: 2; position: static; margin-left: auto; }
+  .nav-links { order: 3; flex: 0 0 100%; overflow: visible; justify-content: space-between; gap: 0; }
+  .nav-links a { padding: .35rem .3rem; font-size: .8rem; }
+  .invocation, .inv-en { font-size: .74rem; }
+}
