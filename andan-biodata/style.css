@@ -428,3 +428,19 @@ html.lang-kn .footer-blessing .kn { font-family: var(--kn-serif); font-size: .92
 .divider svg { width: 90px; height: 18px; }
 .section-title svg { width: 110px; height: 22px; }
 .footer-lotus { width: 120px; height: 24px; }
+/* Theme: Navy and gold + Verdana */
+:root {
+  --navy: #1B2A4A;
+  --navy-soft: #2E4170;
+  --serif: Verdana, Geneva, Tahoma, sans-serif, "Noto Serif Kannada";
+  --sans: "Mulish", "Noto Sans Kannada", sans-serif;
+}
+.main-title, .main-title .kn { color: #B8860B; }
+.main-title { font-family: Verdana, Geneva, Tahoma, sans-serif; }
+html.lang-kn .main-title .kn { font-family: var(--kn-sans); }
+.section-title::after { background: #B8860B; }
+.section-title { font-size: clamp(1.3rem, 3.4vw, 1.7rem); letter-spacing: -0.3px; }
+.hero-name { font-size: clamp(1.15rem, 3vw, 1.45rem); }
+.nav-brand, .footer-name { letter-spacing: -0.3px; }
+.invocation, .footer-blessing { font-size: .88rem; }
+.nav-brand { color: #B8860B; }
