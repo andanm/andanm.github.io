@@ -448,3 +448,12 @@ html.lang-kn .main-title .kn { font-family: var(--kn-sans); }
 .invocation .ico-trishul { display: none; }
 /* Smaller main title so it fits on one line */
 .main-title { font-size: clamp(1.4rem, 3.8vw, 2.1rem); letter-spacing: 0; }
+/* Contact cards: Call and WhatsApp for each number */
+.contact-card { flex-direction: column; align-items: stretch; gap: .85rem; }
+.contact-card:hover { transform: none; }
+.contact-btns { display: flex; gap: .5rem; }
+.mini-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 42px; padding: 0 .8rem; border-radius: 999px; font: 600 .9rem var(--sans); text-decoration: none; color: #fff; }
+.mini-btn svg { width: 16px; height: 16px; flex: none; }
+.mini-call { background: var(--navy); }
+.mini-wa { background: #1F9D55; }
+html.lang-kn .mini-btn .kn { display: inline; }
