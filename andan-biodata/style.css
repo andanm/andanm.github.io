@@ -444,3 +444,5 @@ html.lang-kn .main-title .kn { font-family: var(--kn-sans); }
 .nav-brand, .footer-name { letter-spacing: -0.3px; }
 .invocation, .footer-blessing { font-size: .88rem; }
 .nav-brand { color: #B8860B; }
+/* Remove the two trishulas beside the blessing line */
+.invocation .ico-trishul { display: none; }
