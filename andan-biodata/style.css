@@ -446,3 +446,5 @@ html.lang-kn .main-title .kn { font-family: var(--kn-sans); }
 .nav-brand { color: #B8860B; }
 /* Remove the two trishulas beside the blessing line */
 .invocation .ico-trishul { display: none; }
+/* Smaller main title so it fits on one line */
+.main-title { font-size: clamp(1.4rem, 3.8vw, 2.1rem); letter-spacing: 0; }
