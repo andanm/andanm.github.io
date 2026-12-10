@@ -416,3 +416,15 @@ html.lang-kn .footer-name .kn { color: #fff; }
   .nav-links::-webkit-scrollbar { display: none; }
 }
 html.lang-kn .footer-blessing .kn { font-family: var(--kn-serif); font-size: .92rem; color: #E3C99A; }
+/* Hide the lotus above the main title */
+.hero-lotus { display: none; }
+/* Simple geometric ornament (replaces the lotus everywhere) */
+.hero-lotus, .divider svg, .section-title svg, .footer-lotus {
+  display: block !important;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23B8860B%22%20stroke-width%3D%221.4%22%3E%3Cpath%20d%3D%22M6%2012h36M78%2012h36%22/%3E%3Cpath%20d%3D%22M60%203l9%209-9%209-9-9z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23B8860B%22%3E%3Cpath%20d%3D%22M60%208.5l3.5%203.5-3.5%203.5-3.5-3.5z%22/%3E%3Ccircle%20cx%3D%2246.5%22%20cy%3D%2212%22%20r%3D%221.8%22/%3E%3Ccircle%20cx%3D%2273.5%22%20cy%3D%2212%22%20r%3D%221.8%22/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+.hero-lotus use, .divider svg use, .section-title svg use, .footer-lotus use { display: none; }
+.hero-lotus { width: 150px; height: 30px; margin: .4rem auto .9rem; }
+.divider svg { width: 90px; height: 18px; }
+.section-title svg { width: 110px; height: 22px; }
+.footer-lotus { width: 120px; height: 24px; }
